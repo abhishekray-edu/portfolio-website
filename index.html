@@ -8,120 +8,176 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.abhishekray.com.np/">
   <meta property="og:title" content="Abhishek Ray | Software Engineer">
-  <meta property="og:description" content="Software engineer at the Institute for Advanced Analytics and Society, building AI agent infrastructure for NOAA's Enterprise Data Toolkit.">
+  <meta property="og:description" content="I build the systems that put AI agents to work. Software engineer at the Institute for Advanced Analytics and Society, building AI agent infrastructure for NOAA's Enterprise Data Toolkit.">
+  <meta property="og:image" content="https://www.abhishekray.com.np/images/abhishek-ray.jpg">
   <meta name="theme-color" content="#F2EEE5">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <main id="main" class="page">
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="bar-name" href="#top">Abhishek Ray</a>
+      <nav class="nav" aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <header class="intro">
-      <img class="photo" src="images/headshot.jpg" width="96" height="96" alt="Portrait of Abhishek Ray">
-      <div>
-        <h1>Abhishek Ray</h1>
-        <p class="role">Software engineer at the Institute for Advanced Analytics and Society.</p>
+  <main id="main">
+
+    <section class="hero wrap" aria-labelledby="name">
+      <img class="photo" src="images/abhishek-ray.jpg" width="480" height="480" alt="Abhishek Ray">
+      <div class="hero-body">
+        <h1 id="name">Abhishek Ray</h1>
+        <p class="role">Software engineer at the Institute for Advanced Analytics and Society</p>
         <!-- TAGLINE: edit this one line to change the tagline. -->
-        <p class="tagline">I build the systems that put AI agents to work.</p>
-        <ul class="links">
-          <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
-          <li><a href="mailto:abhishekray.edu@gmail.com">abhishekray.edu@gmail.com</a></li>
-        </ul>
-      </div>
-    </header>
-
-    <section class="section" aria-labelledby="now">
-      <h2 id="now">Now</h2>
-      <div class="body">
-        <h3>Enterprise Data Toolkit, for NOAA</h3>
-        <p>I build AI infrastructure for EDT, a research platform that shows NOAA how its data products get used. An analyst asks a question, an LLM agent researches it inside an isolated cloud sandbox using a <span class="nowrap">68,000-document</span> NOAA corpus and live data tools, and the platform checks the cited report before it is published.</p>
-        <ul class="points">
-          <li>Wrote most of the Go service that runs our agents in Daytona sandboxes, then rebuilt how the web app talks to them. I benchmarked five designs, wrote the decision record, shipped it and deleted about 14,000 lines of the old relay.</li>
-          <li>Designed the evidence ledger and citation checker. Fixed rules run first, then an LLM judge tests whether each claim actually follows from its quote.</li>
-          <li>Moved report generation and corpus refresh onto Temporal workflows that survive restarts and closed tabs. Streaming cut the refresh's peak memory from 810 MiB to 169 MiB.</li>
-          <li>Top committer on our main branch since February: 378 commits, 115 merged PRs and 13 architecture decision records.</li>
-        </ul>
+        <p class="hook">I build the systems that put AI agents to work.</p>
+        <div class="entry">
+          <p class="intro">AI agents can write a research report in minutes. Proving that every claim in it came from a real source is the hard part, and so is keeping the run alive when a server restarts halfway through. That's what I work on.</p>
+          <ul class="notes hero-links">
+            <li><a href="mailto:abhishekray.edu@gmail.com">Email me</a></li>
+            <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <div class="body projects">
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Work</h2>
+      <div class="section-body">
+        <article class="entry">
+          <div class="text">
+            <h3>Enterprise Data Toolkit, for NOAA</h3>
+            <p>I build AI infrastructure for EDT, a research platform that shows NOAA how its data products get used. An analyst asks a question, an LLM agent researches it inside an isolated cloud sandbox using a <span class="nowrap">68,000-document</span> NOAA corpus and live data tools, and the platform checks the cited report before it is published.</p>
+            <ul class="points">
+              <li>Built the checker that makes sure every claim in an AI-written report points to a real source and an exact quote, using fixed rules first and then an LLM judge.</li>
+              <li>Made long AI report runs survive server restarts and closed browser tabs by moving them onto Temporal workflows. Streaming also cut the data refresh's peak memory from 810&nbsp;MiB to 169&nbsp;MiB.</li>
+              <li>Rebuilt how the web app talks to AI agents in cloud sandboxes, and wrote most of the current code in the Go service that runs those sandboxes. The new design replaced about 14,000 lines of old relay code.</li>
+              <li>Fixed 23 security findings, from injection to prompt-injection attacks on our agents, each with a regression test.</li>
+            </ul>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">Software engineer, Institute for Advanced Analytics and Society</li>
+            <li>Top committer on our main branch since February: 378 commits, 115 merged PRs and 13 architecture decision records</li>
+            <li>Go, TypeScript, Temporal, Daytona, MongoDB, ConnectRPC, OpenTelemetry</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-        <article class="project">
-          <h3>TraceBright</h3>
-          <p>Drafts Program Integrity audit procedures for the Mississippi Department of Rehabilitation Services in about two minutes, and every step cites the rule behind it. Code, not the model, checks each quote word for word against stored source text. A Mississippi AI Innovation Hub project; I was the primary developer.</p>
-          <p class="meta">Strands Agents, Amazon Bedrock AgentCore, AWS Lambda</p>
-          <p class="project-links"><a href="https://tracebright.app">tracebright.app</a></p>
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <div class="section-body">
+
+        <article class="entry">
+          <div class="text">
+            <h3>TraceBright</h3>
+            <p>Drafts Program Integrity audit procedures for the Mississippi Department of Rehabilitation Services in about two minutes, and every step cites the rule behind it. Code, not the model, checks each quote word for word against stored source text. Anything it can't find goes to staff to review.</p>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">A Mississippi AI Innovation Hub project. Primary developer, with Abhiyan Poudel</li>
+            <li>A draft costs about 7 cents, and on our graded requests it included 91 to 96% of the rules it should cite</li>
+            <li>Strands Agents, Amazon Bedrock AgentCore, AWS Lambda</li>
+            <li><a href="https://tracebright.app">tracebright.app</a></li>
+          </ul>
         </article>
 
-        <article class="project">
-          <h3>Enclave</h3>
-          <p>An open-source Chrome extension that runs LLMs on your own GPU, so nothing you read or ask leaves your machine. It answers questions about the page you're on, summarizes it, reads images and talks back.</p>
-          <p class="meta">WebLLM, WebGPU, ONNX Runtime Web</p>
-          <p class="project-links">
-            <a href="https://chromewebstore.google.com/detail/efhckfeohnnbgpfkbooemfpnfjpeojlo">Chrome Web Store</a>
-            <a href="https://github.com/abhishekray-edu/enclave">Source on GitHub</a>
-          </p>
+        <article class="entry">
+          <div class="text">
+            <h3>Enclave</h3>
+            <p>An open-source Chrome extension that runs LLMs on your own GPU, so nothing you read or ask leaves your machine. It answers questions about the page you're on, summarizes it, reads images and talks back.</p>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">Open source, four tagged releases</li>
+            <li>WebLLM, WebGPU, ONNX Runtime Web</li>
+            <li><a href="https://chromewebstore.google.com/detail/efhckfeohnnbgpfkbooemfpnfjpeojlo">Chrome Web Store</a></li>
+            <li><a href="https://github.com/abhishekray-edu/enclave">Source on GitHub</a></li>
+          </ul>
         </article>
 
-        <article class="project">
-          <h3>SnakeSplit AI</h3>
-          <p>Snap a receipt and it splits the bill: it reads every line item, guesses who shared what from your group's past splits and keeps a ledger of who owes whom. I built it alone and rebuilt it four times in two months.</p>
-          <p class="meta">React, TypeScript, FastAPI, Supabase</p>
+        <article class="entry">
+          <div class="text">
+            <h3>SnakeSplit AI</h3>
+            <p>Snap a receipt and it splits the bill: it reads every line item, guesses who shared what from your group's past splits and keeps a ledger of who owes whom. I built it alone and rebuilt it four times in two months.</p>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">Solo project, started June 2025</li>
+            <li>React, TypeScript, FastAPI, Supabase</li>
+          </ul>
         </article>
 
-        <article class="project">
-          <h3>Life OS</h3>
-          <p>My own to-do system, run by Claude and Codex agents that do real work on websites and in code. Nothing irreversible happens without a single-use permit, my approval on my phone and an entry in an append-only ledger.</p>
-          <p class="meta">Private project</p>
+        <article class="entry">
+          <div class="text">
+            <h3>Life OS</h3>
+            <p>My own to-do system. Tasks come in from email, calendar, GitHub and chat, and the right Claude or Codex agent picks each one up and does the work on websites or in code. Nothing irreversible happens without me: each such step needs a single-use permit, my approval on my phone and an entry in an append-only ledger, all enforced in code. Its safety hook, gws-guard, blocks irreversible Google Workspace commands and fails closed, so a prompt-injected email can't get an agent to act on my account.</p>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">Private project</li>
+            <li>Claude Code, Codex</li>
+          </ul>
         </article>
 
-        <article class="project">
-          <h3>Skim</h3>
-          <p>Turns a lecture video into an interactive study note with timestamp links back into the video and spaced-repetition review. Long lectures are split on topic boundaries and parallel agents write the sections.</p>
-          <p class="meta">Private project</p>
+        <article class="entry">
+          <div class="text">
+            <h3>Skim</h3>
+            <p>Turns a lecture video into an interactive study note with timestamp links back into the video, and spaced-repetition review that remembers where you left off. Long lectures are split on topic boundaries and written by parallel agents, then stitched back into one note.</p>
+          </div>
+          <ul class="notes">
+            <li class="note-lead">Private project, built for my own studying</li>
+          </ul>
         </article>
 
       </div>
     </section>
 
-    <section class="section" aria-labelledby="also">
-      <h2 id="also">Also</h2>
-      <div class="body">
-        <ul class="plain">
-          <li>Leader, AWS Student Builder Group at USM (71 members)</li>
-          <li>Top 8 finalist, Hatchathon 2025 (USM Center for Entrepreneurship and VOXO): turned property listing photos into marketing videos with Gemini on Vertex AI.</li>
-        </ul>
+    <section class="section wrap" id="education" aria-labelledby="education-title">
+      <h2 class="section-title" id="education-title">Education</h2>
+      <div class="section-body">
+        <article class="entry">
+          <div class="text">
+            <h3>The University of Southern Mississippi</h3>
+            <p>B.S. Computer Science, expected December 2027. GPA 3.97, President's List four semesters in a row.</p>
+            <ul class="points">
+              <li>Leader, AWS Student Builder Group at USM (71 members)</li>
+              <li>Founding Vice President, USM Entrepreneurship Society (2025 to 2026)</li>
+              <li>Top 8 finalist, Hatchathon 2025 (USM Center for Entrepreneurship and VOXO): turned property listing photos into marketing videos with Gemini on Vertex AI.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <div class="body">
-        <h3>The University of Southern Mississippi</h3>
-        <p>B.S. Computer Science, expected December 2027. GPA 3.97.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <div class="body">
-        <p>If you're hiring for AI infrastructure or backend roles, email me.</p>
-        <ul class="links">
-          <li><a href="mailto:abhishekray.edu@gmail.com">abhishekray.edu@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
-          <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
-        </ul>
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <div class="section-body">
+        <div class="entry">
+          <div class="text">
+            <p class="ask">If you're hiring for AI infrastructure or backend roles, email me.</p>
+            <p class="email"><a href="mailto:abhishekray.edu@gmail.com">abhishekray.edu@gmail.com</a></p>
+          </div>
+          <ul class="notes">
+            <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
+            <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
+  <footer class="footer wrap">
     <p>&copy; 2026 Abhishek Ray</p>
+    <p><a href="#top">Back to top</a></p>
   </footer>
+
+  <script src="nav.js" defer></script>
 </body>
 </html>

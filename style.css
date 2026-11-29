@@ -257,7 +257,8 @@ h3 {
 
 /* Contact */
 
-.ask { font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
+.ask { font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.ask a { overflow-wrap: anywhere; }
 
 .email {
   margin-top: 1rem;

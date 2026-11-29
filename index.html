@@ -10,7 +10,7 @@
   <meta property="og:title" content="Abhishek Ray | Software Engineer">
   <meta property="og:description" content="Software engineer at the Institute for Advanced Analytics and Society, building AI agent infrastructure for NOAA's Enterprise Data Toolkit.">
   <meta property="og:image" content="https://www.abhishekray.com.np/images/abhishek-ray.jpg">
-  <meta name="theme-color" content="#F2EEE5">
+  <meta name="theme-color" content="#173F2F">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -28,6 +28,7 @@
         </ul>
       </nav>
     </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
   </header>
 
   <main id="main">
@@ -66,19 +67,30 @@
           <ul class="notes">
             <li class="note-lead">Software engineer, Institute for Advanced Analytics and Society</li>
             <li>Top committer on our main branch since February: 378 commits, 115 merged PRs and 13 architecture decision records</li>
-            <li>Go, TypeScript, Temporal, Daytona, MongoDB, ConnectRPC, OpenTelemetry</li>
+            <li class="stack"><span class="tag">Go</span><span class="sep">, </span><span class="tag">TypeScript</span><span class="sep">, </span><span class="tag">Temporal</span><span class="sep">, </span><span class="tag">Daytona</span><span class="sep">, </span><span class="tag">MongoDB</span><span class="sep">, </span><span class="tag">ConnectRPC</span><span class="sep">, </span><span class="tag">OpenTelemetry</span></li>
           </ul>
         </article>
+        <p class="next"><a href="#projects">Next: Projects <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects</h2>
       <div class="section-body">
+        <nav class="index" aria-label="Project index">
+          <ul>
+            <li><a href="#tracebright">TraceBright</a></li>
+            <li><a href="#life-os">Life OS</a></li>
+            <li><a href="#sift-and-music-lights">Sift and Music Lights</a></li>
+            <li><a href="#enclave">Enclave</a></li>
+            <li><a href="#skim">Skim</a></li>
+            <li><a href="#snakesplit-ai">SnakeSplit AI</a></li>
+          </ul>
+        </nav>
 
-        <article class="entry">
+        <article class="entry project" id="tracebright">
           <div class="text">
-            <h3>TraceBright</h3>
+            <div class="head"><h3>TraceBright</h3><a class="self" href="#tracebright" aria-label="Link to TraceBright">#</a></div>
             <p>Drafts Program Integrity audit procedures for the Mississippi Department of Rehabilitation Services in minutes, with every step tied to the rule behind it so staff can review and approve it.</p>
           </div>
           <ul class="notes">
@@ -86,58 +98,59 @@
             <li><a href="https://tracebright.app">tracebright.app</a></li>
           </ul>
         </article>
-        <article class="entry">
+        <article class="entry project" id="life-os">
           <div class="text">
-            <h3>Life OS</h3>
+            <div class="head"><h3>Life OS</h3><a class="self" href="#life-os" aria-label="Link to Life OS">#</a></div>
             <p>My own to-do system. Tasks come in from email, calendar, GitHub and chat, and the right Claude or Codex agent picks each one up and does the work on websites or in code. Nothing irreversible happens without me: each such step needs a single-use permit, my approval on my phone and an entry in an append-only ledger, all enforced in code. Its safety hook, gws-guard, blocks irreversible Google Workspace commands and fails closed, so a prompt-injected email can't get an agent to act on my account.</p>
           </div>
           <ul class="notes">
             <li class="note-lead">Private project</li>
-            <li>Claude Code, Codex</li>
+            <li class="stack"><span class="tag">Claude Code</span><span class="sep">, </span><span class="tag">Codex</span></li>
           </ul>
         </article>
-        <article class="entry">
+        <article class="entry project" id="sift-and-music-lights">
           <div class="text">
-            <h3>Sift and Music Lights</h3>
+            <div class="head"><h3>Sift and Music Lights</h3><a class="self" href="#sift-and-music-lights" aria-label="Link to Sift and Music Lights">#</a></div>
             <p>Sift has Claude judge new song lyrics against rules I wrote and adds the ones that pass to my Spotify playlists. A set of songs I've checked by hand keeps the judge honest. Music Lights syncs two TP-Link Kasa bulbs to the beat of whatever Spotify is playing, with colors and a light profile tuned for each song.</p>
           </div>
           <ul class="notes">
             <li class="note-lead">Personal projects</li>
-            <li>Python, Claude, Spotify API, python-kasa</li>
+            <li class="stack"><span class="tag">Python</span><span class="sep">, </span><span class="tag">Claude</span><span class="sep">, </span><span class="tag">Spotify API</span><span class="sep">, </span><span class="tag">python-kasa</span></li>
           </ul>
         </article>
-        <article class="entry">
+        <article class="entry project" id="enclave">
           <div class="text">
-            <h3>Enclave</h3>
+            <div class="head"><h3>Enclave</h3><a class="self" href="#enclave" aria-label="Link to Enclave">#</a></div>
             <p>An open-source Chrome extension that runs LLMs on your own GPU, so nothing you read or ask leaves your machine. It answers questions about the page you're on, summarizes it, reads images and talks back.</p>
           </div>
           <ul class="notes">
             <li class="note-lead">Open source, four tagged releases</li>
-            <li>WebLLM, WebGPU, ONNX Runtime Web</li>
+            <li class="stack"><span class="tag">WebLLM</span><span class="sep">, </span><span class="tag">WebGPU</span><span class="sep">, </span><span class="tag">ONNX Runtime Web</span></li>
             <li><a href="https://chromewebstore.google.com/detail/efhckfeohnnbgpfkbooemfpnfjpeojlo">Chrome Web Store</a></li>
             <li><a href="https://github.com/abhishekray-edu/enclave">Source on GitHub</a></li>
           </ul>
         </article>
-        <article class="entry">
+        <article class="entry project" id="skim">
           <div class="text">
-            <h3>Skim</h3>
+            <div class="head"><h3>Skim</h3><a class="self" href="#skim" aria-label="Link to Skim">#</a></div>
             <p>Turns a lecture video into an interactive study note with timestamp links back into the video, and spaced-repetition review that remembers where you left off. Long lectures are split on topic boundaries and written by parallel agents, then stitched back into one note.</p>
           </div>
           <ul class="notes">
             <li class="note-lead">Private project, built for my own studying</li>
           </ul>
         </article>
-        <article class="entry">
+        <article class="entry project" id="snakesplit-ai">
           <div class="text">
-            <h3>SnakeSplit AI</h3>
+            <div class="head"><h3>SnakeSplit AI</h3><a class="self" href="#snakesplit-ai" aria-label="Link to SnakeSplit AI">#</a></div>
             <p>Snap a receipt and it splits the bill: it reads every line item, guesses who shared what from your group's past splits and keeps a ledger of who owes whom. I built it alone and rebuilt it four times in two months.</p>
           </div>
           <ul class="notes">
             <li class="note-lead">Solo project, started June 2025</li>
-            <li>React, TypeScript, FastAPI, Supabase</li>
+            <li class="stack"><span class="tag">React</span><span class="sep">, </span><span class="tag">TypeScript</span><span class="sep">, </span><span class="tag">FastAPI</span><span class="sep">, </span><span class="tag">Supabase</span></li>
           </ul>
         </article>
 
+        <p class="next"><a href="#education">Next: Education <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 
@@ -155,6 +168,7 @@
             </ul>
           </div>
         </article>
+        <p class="next"><a href="#contact">Next: Contact <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 

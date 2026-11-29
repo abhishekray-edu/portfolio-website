@@ -385,23 +385,20 @@ h3 {
 }
 
 
-/* Compact hero: a short header band so the work starts above the fold. */
+/* Compact hero: name, role and contact links in one short band. */
 .hero {
-  padding-top: 2.5rem;
+  padding-top: 2.75rem;
   padding-bottom: 2.75rem;
   align-items: center;
 }
 .hero .photo { width: 7.5rem; justify-self: start; }
 .hero .entry { margin-top: 0; align-items: center; }
-.hero h1 { font-size: 1.75rem; }
-.hero .role { margin-top: .25rem; }
-.hero .hook {
-  margin-top: .9rem;
-  max-width: none;
-  font-size: clamp(1.6rem, 2.3vw, 2.15rem);
-  line-height: 1.18;
-  letter-spacing: -.01em;
+.hero h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -.015em;
 }
+.hero .role { margin-top: .6rem; font-size: 1.125rem; }
 .hero .hero-links { align-self: center; font-size: .9375rem; }
 .hero .hero-links li { display: flex; flex-direction: column; }
 .hero .hero-links li + li { margin-top: .7rem; }
@@ -435,7 +432,7 @@ h3 {
   .hero .text { display: contents; }
   .hero h1 { grid-column: 2; align-self: end; font-size: 1.5rem; }
   .hero .role { grid-column: 2; align-self: start; }
-  .hero .hook,
-  .hero .hero-links { grid-column: 1 / -1; }
-  .hero .hook { margin-top: 1.25rem; font-size: 1.6rem; }
+  .hero .hero-links { grid-column: 1 / -1; margin-top: 1.5rem; }
+  .hero h1 { font-size: 1.875rem; }
+  .hero .role { font-size: 1rem; margin-top: .35rem; }
 }

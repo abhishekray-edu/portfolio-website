@@ -168,7 +168,9 @@ a:focus-visible {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 2px;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #F7F4EE, 0 0 0 7px rgba(28, 28, 28, 0.12);
 }
 
 h1 {

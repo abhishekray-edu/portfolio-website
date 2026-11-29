@@ -271,24 +271,35 @@ h3 {
 
 /* Project index at the top of Projects */
 
+/* Project index: sits under the Projects title in the left column and stays
+   with it while you read; the project in view is marked. */
+.section-aside {
+  position: sticky;
+  top: calc(var(--bar) + 1.75rem);
+  align-self: start;
+}
+.section-aside .section-title { position: static; }
+
 .index {
-  margin-bottom: 3rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--rule);
+  margin-top: 1.75rem;
   font-family: var(--sans);
   font-size: .9375rem;
 }
-
-.index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.75rem;
-  list-style: none;
-  padding: 0;
+.index ul { list-style: none; padding: 0; }
+.index li + li { margin-top: .15rem; }
+.index a {
+  display: block;
+  padding: .3rem 0 .3rem .85rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted, #5b625d);
+  text-decoration: none;
 }
-
-.index a { text-decoration-color: var(--rule); }
-.index a:hover { text-decoration-color: var(--hover); }
+.index a:hover { color: var(--green); border-left-color: var(--hover); }
+.index a[aria-current] {
+  color: var(--green);
+  font-weight: 600;
+  border-left-color: var(--mark);
+}
 
 /* Project headings with a self-link */
 
@@ -366,22 +377,6 @@ h3 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* Next-section link */
-
-.next {
-  margin-top: 3.25rem;
-  font-family: var(--sans);
-  font-size: 1rem;
-}
-
-.next a {
-  text-decoration-color: var(--rule);
-}
-
-.next a:hover { text-decoration-color: var(--hover); }
-
-.next .arrow { color: var(--mark); }
 
 /* Contact */
 
@@ -498,7 +493,6 @@ h3 {
   .index { margin-bottom: 2.25rem; padding-bottom: 1.25rem; }
   .index ul { gap: .55rem 1.25rem; }
 
-  .next { margin-top: 2.5rem; }
 
   .ask { font-size: 1.25rem; }
 
@@ -517,4 +511,26 @@ h3 {
   .hero h1 { grid-column: 2; align-self: end; font-size: 1.875rem; }
   .hero .role { grid-column: 2; align-self: start; font-size: 1rem; margin-top: .35rem; }
   .hero .hero-links { grid-column: 1 / -1; margin-top: 1.5rem; }
+}
+
+/* Small screens: the index becomes a row at the top of Projects. */
+@media (max-width: 46rem) {
+  .section-aside { position: static; }
+  .index {
+    margin: 1.25rem 0 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .index ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .index li + li { margin-top: 0; }
+  .index a {
+    display: inline;
+    padding: 0;
+    border-left: 0;
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    font-weight: 400;
+  }
+  .index a[aria-current] { font-weight: 400; }
 }

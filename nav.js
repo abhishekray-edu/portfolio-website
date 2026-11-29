@@ -6,6 +6,9 @@
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var bar = document.querySelector('.bar');
   var progress = document.querySelector('.progress span');
+  var plinks = Array.prototype.slice.call(document.querySelectorAll('.index a[href^="#"]'));
+  var projects = plinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var projSection = document.getElementById('projects');
   var ticking = false;
 
   function update() {
@@ -19,6 +22,21 @@
     if (window.scrollY >= max - 2) current = sections.length - 1;
     links.forEach(function (a, i) {
       if (i === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    var line2 = window.scrollY + bar.offsetHeight + window.innerHeight * 0.2;
+    var inProjects = projSection &&
+      projSection.getBoundingClientRect().top + window.scrollY <= line2 &&
+      projSection.getBoundingClientRect().bottom + window.scrollY > line2;
+    var cur = -1;
+    if (inProjects) {
+      projects.forEach(function (p, i) {
+        if (p && p.getBoundingClientRect().top + window.scrollY <= line2) cur = i;
+      });
+      if (cur < 0) cur = 0;
+    }
+    plinks.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
     if (progress) {

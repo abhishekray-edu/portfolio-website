@@ -1,139 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abhishek Ray | Software Engineer</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Abhishek Ray is a software engineer at the Institute for Advanced Analytics and Society, building AI agent infrastructure for NOAA's Enterprise Data Toolkit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.abhishekray.com.np/">
+  <meta property="og:title" content="Abhishek Ray | Software Engineer">
+  <meta property="og:description" content="Software engineer at the Institute for Advanced Analytics and Society, building AI agent infrastructure for NOAA's Enterprise Data Toolkit.">
+  <meta name="theme-color" content="#F2EEE5">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- NAVIGATION -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a class="logo" href="#home">Abhishek Ray</a>
-      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-      <nav class="nav-menu">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <main id="main" class="page">
 
-  <!-- HERO -->
-  <section id="home" class="hero fade-in">
-    <div class="container">
-      <h1>Hi, I’m Abhishek Ray</h1>
-      <p>Aspiring Software Engineer &amp; Algorithm Enthusiast</p>
-      <a class="btn" href="#projects">View My Work</a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section fade-in">
-    <div class="container">
-      <h2 class="title"></h2>
-      <div class="about-grid">
-        <div class="about-image">
-          <img src="images/linkedin_profile.jpeg" alt="Photo of Abhishek Ray">
-        </div>
-        <div class="about-content">
-          <p>Sophomore CS major at University of Southern Mississippi. Experience with efficient Data Structures, C++, Python, JavaScript, and Node.js.</p>
-          <a class="btn-outline" href="docs/Abhishek_Ray_Resume.pdf" target="_blank">Download Résumé</a>
-        </div>
+    <header class="intro">
+      <img class="photo" src="images/headshot.jpg" width="96" height="96" alt="Portrait of Abhishek Ray">
+      <div>
+        <h1>Abhishek Ray</h1>
+        <p class="role">Software engineer at the Institute for Advanced Analytics and Society.</p>
+        <!-- TAGLINE: edit this one line to change the tagline. -->
+        <p class="tagline">I build the systems that put AI agents to work.</p>
+        <ul class="links">
+          <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
+          <li><a href="mailto:abhishekray.edu@gmail.com">abhishekray.edu@gmail.com</a></li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </header>
 
-<!-- PROJECTS -->
-<section id="projects" class="section fade-in">
-  <div class="container">
-    <h2 class="title">Projects</h2>
-    <div class="project-list">
-
-      <div class="entry">
-        <h3>Data Analysis on Enrollment Decline trends at USM</h3>
-        <p>Analyzed 10 years of Common Data Set (CDS) enrollment data to uncover racial and demographic shifts at USM. Benchmarked USM trends against peer institutions and examined correlations with tuition, financial aid, and admissions metrics.</p>
-        <a href="https://abhishekray-edu.github.io/enrollment_decline_trend_USM_research/Declining_Enrollment_Trend_Data_Analysis_Research.html" class="link">View Project</a>
+    <section class="section" aria-labelledby="now">
+      <h2 id="now">Now</h2>
+      <div class="body">
+        <h3>Enterprise Data Toolkit, for NOAA</h3>
+        <p>I build AI infrastructure for EDT, a research platform that shows NOAA how its data products get used. An analyst asks a question, an LLM agent researches it inside an isolated cloud sandbox using a <span class="nowrap">68,000-document</span> NOAA corpus and live data tools, and the platform checks the cited report before it is published.</p>
+        <ul class="points">
+          <li>Wrote most of the Go service that runs our agents in Daytona sandboxes, then rebuilt how the web app talks to them. I benchmarked five designs, wrote the decision record, shipped it and deleted about 14,000 lines of the old relay.</li>
+          <li>Designed the evidence ledger and citation checker. Fixed rules run first, then an LLM judge tests whether each claim actually follows from its quote.</li>
+          <li>Moved report generation and corpus refresh onto Temporal workflows that survive restarts and closed tabs. Streaming cut the refresh's peak memory from 810 MiB to 169 MiB.</li>
+          <li>Top committer on our main branch since February: 378 commits, 115 merged PRs and 13 architecture decision records.</li>
+        </ul>
       </div>
+    </section>
 
-      <div class="entry">
-        <h3>Flight Management System</h3>
-        <p>Developed in C++ using AVL Trees for efficient flight booking and ticket management. Includes dynamic seat map and real-time updates.</p>
-        <a href="https://github.com/abhishekray-edu/flight-booking-system" class="link">GitHub</a>
-        <span style="margin: 0 0.5rem;">|</span>
-        <a href="https://www.youtube.com/watch?v=YjnnSOcBOTM" class="link">YouTube Presentation</a>
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div class="body projects">
+
+        <article class="project">
+          <h3>TraceBright</h3>
+          <p>Drafts Program Integrity audit procedures for the Mississippi Department of Rehabilitation Services in about two minutes, and every step cites the rule behind it. Code, not the model, checks each quote word for word against stored source text. A Mississippi AI Innovation Hub project; I was the primary developer.</p>
+          <p class="meta">Strands Agents, Amazon Bedrock AgentCore, AWS Lambda</p>
+          <p class="project-links"><a href="https://tracebright.app">tracebright.app</a></p>
+        </article>
+
+        <article class="project">
+          <h3>Enclave</h3>
+          <p>An open-source Chrome extension that runs LLMs on your own GPU, so nothing you read or ask leaves your machine. It answers questions about the page you're on, summarizes it, reads images and talks back.</p>
+          <p class="meta">WebLLM, WebGPU, ONNX Runtime Web</p>
+          <p class="project-links">
+            <a href="https://chromewebstore.google.com/detail/efhckfeohnnbgpfkbooemfpnfjpeojlo">Chrome Web Store</a>
+            <a href="https://github.com/abhishekray-edu/enclave">Source on GitHub</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <h3>SnakeSplit AI</h3>
+          <p>Snap a receipt and it splits the bill: it reads every line item, guesses who shared what from your group's past splits and keeps a ledger of who owes whom. I built it alone and rebuilt it four times in two months.</p>
+          <p class="meta">React, TypeScript, FastAPI, Supabase</p>
+        </article>
+
+        <article class="project">
+          <h3>Life OS</h3>
+          <p>My own to-do system, run by Claude and Codex agents that do real work on websites and in code. Nothing irreversible happens without a single-use permit, my approval on my phone and an entry in an append-only ledger.</p>
+          <p class="meta">Private project</p>
+        </article>
+
+        <article class="project">
+          <h3>Skim</h3>
+          <p>Turns a lecture video into an interactive study note with timestamp links back into the video and spaced-repetition review. Long lectures are split on topic boundaries and parallel agents write the sections.</p>
+          <p class="meta">Private project</p>
+        </article>
+
       </div>
-      <div class="entry">
-        <h3>Smart Checkout Web App</h3>
-        <p>Created a responsive web app that calculates final prices after tax, discounts, and promo codes using modular logic. Built with HTML, CSS, JS, and Node.js backend.</p>
-        <a href="https://smart-checkout-backend.onrender.com/" class="link">Live</a>
+    </section>
+
+    <section class="section" aria-labelledby="also">
+      <h2 id="also">Also</h2>
+      <div class="body">
+        <ul class="plain">
+          <li>Leader, AWS Student Builder Group at USM (71 members)</li>
+          <li>Top 8 finalist, Hatchathon 2025 (USM Center for Entrepreneurship and VOXO): turned property listing photos into marketing videos with Gemini on Vertex AI.</li>
+        </ul>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-
-
-<!-- SKILLS -->
-<section id="skills" class="section">
-  <div class="container">
-    <h2 class="title">Skills</h2>
-    <ul class="skills-grid">
-      <li>Python</li>
-      <li>NumPy</li>
-      <li>Pandas</li>
-      <li>Matplotlib</li>
-      <li>C++</li>
-      <li>JavaScript</li>
-      <li>HTML & CSS</li>
-      <li>React</li>
-      <li>Node.js</li>
-      <li>SQLite</li>
-      <li>Git</li>
-      <li>VS Code</li>
-      <li>OOP</li>
-      <li>Data Structures & Algorithms</li>
-    </ul>
-  </div>
-</section>
-
-
- 
-  <!-- CONTACT -->
-  <section id="contact" class="section fade-in">
-    <div class="container">
-      <h2 class="title">Contact</h2>
-      <div class="contact-wrap">
-        <div class="contact-info">
-          <p>Open to internships &amp; collaboration.</p>
-          <p>✉️ Abhishekray.edu@gmail.com</p>
-          <p>💻 <a href="https://github.com/abhishekray-edu" target="_blank" class="plain-link">github.com/abhishekray-edu</a></p>
-          <p>🔗 <a href="https://linkedin.com/in/abhishekray100" target="_blank" class="plain-link">linkedin.com/in/abhishekray100</a></p>
-
-          
-        </div>
-        <form action="mailto:Abhishekray.edu@gmail.com" method="post" enctype="text/plain">
-          <input name="name" type="text" placeholder="Name" required>
-          <input name="email" type="email" placeholder="Email" required>
-          <input name="subject" type="text" placeholder="Subject" required>
-          <textarea name="message" rows="4" placeholder="Message" required></textarea>
-          <button type="submit">Send</button>
-        </form>
+    <section class="section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="body">
+        <h3>The University of Southern Mississippi</h3>
+        <p>B.S. Computer Science, expected December 2027. GPA 3.97.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="container">
-      <p>© 2025 Abhishek Ray</p>
-    </div>
+    <section class="section" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <div class="body">
+        <p>If you're hiring for AI infrastructure or backend roles, email me.</p>
+        <ul class="links">
+          <li><a href="mailto:abhishekray.edu@gmail.com">abhishekray.edu@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a></li>
+          <li><a href="https://github.com/abhishekray-edu">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Abhishek Ray</p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

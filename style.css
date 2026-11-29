@@ -382,3 +382,46 @@ h3 {
 
   .footer { padding-bottom: 2.5rem; }
 }
+
+
+/* Compact hero: a short header band so the work starts above the fold. */
+.hero {
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+  align-items: center;
+}
+.hero .photo { width: 7.5rem; justify-self: start; }
+.hero h1 { font-size: 1.75rem; }
+.hero .role { margin-top: .25rem; }
+.hero .hook {
+  margin-top: .9rem;
+  max-width: none;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.hero .hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-left: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+.hero .hero-links li + li { margin-top: 0; }
+
+@media (max-width: 46rem) {
+  .hero {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  .hero .photo { width: 4.5rem; grid-row: 1 / span 2; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero .hook,
+  .hero .hero-links { grid-column: 1 / -1; }
+  .hero .hook { margin-top: 1.25rem; font-size: 1.875rem; }
+}
